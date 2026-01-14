@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TeriSpin — Mobile UI Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo"></div>
+        <div class="brand-text">
+          <div class="brand-name">TeriSpin</div>
+          <div class="brand-sub">Provably-fair onchain wheel demo • by Terese</div>
+        </div>
+      </div>
+      <div class="pill">TSG</div>
+    </header>
+
+    <main class="screen">
+      <!-- DASHBOARD -->
+      <section class="view" id="view-dashboard" aria-label="Dashboard">
+        <div class="card profile">
+          <div class="avatar"></div>
+          <div class="profile-meta">
+            <div class="label">Connected Wallet</div>
+            <div class="value mono" id="walletDisplay">0x3aF…92B</div>
+            <div class="chips">
+              <span class="chip">Level 3</span>
+              <span class="chip">Expert Spinner</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="stat card">
+            <div class="k">Total Spins</div>
+            <div class="v" id="statSpins">128</div>
+          </div>
+          <div class="stat card">
+            <div class="k">Win Rate</div>
+            <div class="v"><span id="statWinRate">48</span><span class="unit">%</span></div>
+          </div>
+          <div class="stat card">
+            <div class="k">Biggest Win</div>
+            <div class="v"><span id="statBigWin">2400</span><span class="unit"> TSG</span></div>
+          </div>
+          <div class="stat card">
+            <div class="k">Balance</div>
+            <div class="v"><span id="statBal">7350</span><span class="unit"> TSG</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            Recent Spins
+            <button class="ghost" id="seedBtn" title="Regenerate demo data">↻</button>
+          </div>
+          <div class="table">
+            <div class="tr th">
+              <div>Round</div><div>Bet</div><div>Wager</div><div>Status</div>
+            </div>
+            <div id="recentRows"></div>
+          </div>
+          <div class="row-actions">
+            <button class="btn secondary" data-nav="history">View all</button>
+            <button class="btn" data-nav="play">Play now</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAY -->
+      <section class="view" id="view-play" aria-label="Play">
+        <div class="card">
+          <div class="card-title">Place your bet</div>
+
+          <div class="field">
+            <label>Bet Category</label>
+            <select id="betCategory">
+              <option value="color">Color</option>
+              <option value="parity">Parity</option>
+              <option value="combo">Combo</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Bet Type</label>
+            <select id="betType"></select>
+          </div>
+
+          <div class="grid2 tight">
+            <div class="mini card">
+              <div class="k">Payout</div>
+              <div class="v"><span id="payoutMult">2</span><span class="unit">x</span></div>
+            </div>
+            <div class="mini card">
+              <div class="k">Odds</div>
+              <div class="v"><span id="oddsPct">50</span><span class="unit">%</span></div>
+            </div>
+          </div>
+
+          <div class="wheel-wrap">
+            <div class="wheel-frame">
+              <div class="pointer"></div>
+              <div class="wheel" id="wheel"></div>
+            </div>
+            <div class="result">
+              <div class="label">Last result</div>
+              <div class="value"><span id="lastNumber">—</span> <span class="tag" id="lastTag">—</span></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Bet Amount (TSG)</label>
+            <div class="amount">
+              <input id="betAmount" type="number" min="1" step="1" value="100" />
+              <button class="pill-btn" id="maxBtn">Max</button>
+            </div>
+            <div class="hint">Demo only: UI animation + local history. Blockchain wiring comes next.</div>
+          </div>
+
+          <button class="btn big" id="spinBtn">SPIN</button>
+
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="view" id="view-history" aria-label="History">
+        <div class="card">
+          <div class="card-title">Spin History</div>
+          <div class="table">
+            <div class="tr th">
+              <div>Round</div><div>Bet</div><div>Result</div><div>Payout</div>
+            </div>
+            <div id="historyRows"></div>
+          </div>
+          <div class="row-actions">
+            <button class="btn secondary" data-nav="dashboard">Back</button>
+            <button class="btn" data-nav="play">Spin</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAIRNESS -->
+      <section class="view" id="view-fairness" aria-label="Fairness">
+        <div class="card">
+          <div class="card-title">Fairness (Preview)</div>
+          <div class="fair">
+            <div class="fair-row">
+              <div class="k">Randomness Source</div>
+              <div class="v">Chainlink VRF (planned)</div>
+            </div>
+            <div class="fair-row">
+              <div class="k">Mapping</div>
+              <div class="v mono">result = (random % 20) + 1</div>
+            </div>
+            <div class="fair-row">
+              <div class="k">Color</div>
+              <div class="v mono">1=Red, 2=Black, alternating</div>
+            </div>
+            <div class="fair-row">
+              <div class="k">Parity</div>
+              <div class="v mono">odd/even from result number</div>
+            </div>
+          </div>
+          <div class="hint">When we wire the real contract, this page will show requestId, randomWord, and proof verification.</div>
+          <div class="row-actions">
+            <button class="btn secondary" data-nav="dashboard">Back</button>
+            <button class="btn" data-nav="play">Play</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottomnav" aria-label="Navigation">
+      <button class="navbtn active" data-nav="dashboard">Dashboard</button>
+      <button class="navbtn" data-nav="play">Play</button>
+      <button class="navbtn" data-nav="history">History</button>
+      <button class="navbtn" data-nav="fairness">Fairness</button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
